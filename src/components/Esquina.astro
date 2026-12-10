@@ -1,0 +1,40 @@
+---
+// Rama de eucalipto para las esquinas de una sección.
+interface Props {
+  class?: string;
+}
+const { class: clase = '', ...resto } = Astro.props;
+// Tallo curvo (cúbica) desde la esquina (0,0) hacia afuera
+const P = [[0, 0], [70, 30], [120, 90], [150, 190]];
+const punto = (t: number) => {
+  const m = 1 - t;
+  return [0, 1].map(
+    (k) => m ** 3 * P[0][k] + 3 * m ** 2 * t * P[1][k] + 3 * m * t ** 2 * P[2][k] + t ** 3 * P[3][k],
+  );
+};
+const hojas = Array.from({ length: 11 }, (_, i) => {
+  const t = 0.08 + i * 0.085;
+  const [x, y] = punto(t);
+  const lado = i % 2 ? 1 : -1;
+  const r = 13 - i * 0.7;
+  return { x: x + lado * r * 0.9, y: y - lado * r * 0.5, r, tx: x, ty: y };
+});
+---
+
+<svg {...resto} class={clase} viewBox="-20 -20 200 230" aria-hidden="true">
+  <path
+    d={`M${P[0]} C${P[1]} ${P[2]} ${P[3]}`}
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1"
+  />
+  {
+    hojas.map((h) => (
+      <g>
+        <line x1={h.tx} y1={h.ty} x2={h.x} y2={h.y} stroke="currentColor" stroke-width="0.8" />
+        <circle cx={h.x} cy={h.y} r={h.r} fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="0.8" />
+        <path d={`M${h.x - h.r * 0.6} ${h.y + h.r * 0.3} Q${h.x} ${h.y} ${h.x + h.r * 0.6} ${h.y - h.r * 0.3}`} fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.6" />
+      </g>
+    ))
+  }
+</svg>

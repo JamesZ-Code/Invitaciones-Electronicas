@@ -1,0 +1,81 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+  image?: string;
+}
+const { title, description = '', noindex = false, image } = Astro.props;
+// La vista previa de WhatsApp necesita la URL completa de la imagen.
+// Se activa cuando pongas `site: 'https://tudominio.com'` en astro.config.mjs.
+const imagenAbsoluta = image && Astro.site ? new URL(image, Astro.site).toString() : null;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1f3a2e" />
+    <!-- Sin ícono en la pestaña (evita también que el navegador pida /favicon.ico) -->
+    <link rel="icon" href="data:," />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:type" content="website" />
+    {imagenAbsoluta && <meta property="og:image" content={imagenAbsoluta} />}
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bosque: #1f3a2e;
+    --bosque-hondo: #16291f;
+    --lino: #f3eee4;
+    --lino-2: #e9e1d2;
+    --papel: #fbf8f2;
+    --champana: #d2b47c;
+    --oro: #9c7a45;
+    --rubor: #ead2c6;
+    --tinta: #2a2622;
+    --tenue: #6e665c;
+    --serif: 'Bodoni Moda', Didot, 'Times New Roman', serif;
+    --texto: 'Jost', 'Segoe UI', system-ui, sans-serif;
+    --script: 'Pinyon Script', cursive;
+    --grano: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    /* compatibilidad con el generador */
+    --marfil: var(--lino);
+  }
+  * {
+    box-sizing: border-box;
+  }
+  html,
+  body {
+    margin: 0;
+    background: var(--lino);
+    color: var(--tinta);
+    font-family: var(--texto);
+    font-weight: 300;
+    font-size: 18px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a {
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--champana);
+    outline-offset: 3px;
+  }
+</style>

@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getEventos } from '../lib/eventos';
+
+// La lista de eventos solo se muestra mientras desarrollas (npm run dev),
+// para que en el sitio publicado nadie pueda ver las invitaciones de otros.
+const eventos = import.meta.env.DEV ? getEventos() : [];
+---
+
+<Layout title="Invitaciones">
+  <main>
+    <h1>Invitaciones</h1>
+    {
+      eventos.length > 0 && (
+        <ul>
+          {eventos.map((e) => (
+            <li>
+              <strong>{e.novia} &amp; {e.novio}</strong>
+              <a href={`/${e.slug}/?para=Familia%20Pérez&pases=4`}>Ver invitación</a>
+              <a href={`/${e.slug}/generar`}>Generador</a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </main>
+</Layout>
+
+<style>
+  main {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 3rem 1.25rem;
+    text-align: center;
+  }
+  h1 {
+    font-family: var(--script);
+    font-weight: 400;
+    font-size: 3.4rem;
+    color: var(--oro);
+    margin: 0 0 2rem;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1rem;
+    padding: 1rem 0;
+    border-top: 1px solid rgba(168, 132, 79, 0.25);
+  }
+  a {
+    color: var(--oro);
+  }
+</style>

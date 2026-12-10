@@ -1,0 +1,22 @@
+services:
+  invitaciones:
+    build:
+      context: .
+      args:
+        SITE_URL: ${SITE_URL:-}
+    image: invitaciones:latest
+    container_name: invitaciones
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:-:80}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - caddy_data:/data # certificados HTTPS (no borrar)
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,55 @@
+---
+// Iniciales dentro de una corona de laurel. Con la clase "dibujar" se traza sola.
+interface Props {
+  a: string;
+  b: string;
+  tam?: number;
+  class?: string;
+}
+const { a, b, tam = 150, class: clase = '', ...resto } = Astro.props;
+const C = 80, R = 60;
+const rad = (g: number) => (g * Math.PI) / 180;
+const pt = (g: number, r = R) => [C + r * Math.cos(rad(g)), C + r * Math.sin(rad(g))];
+
+// Rama izquierda: de abajo (100°) hacia arriba (250°); la derecha es su espejo
+const izquierda = Array.from({ length: 12 }, (_, i) => {
+  const g = 104 + i * 12.5;
+  const fuera = i % 2 === 0;
+  const [x, y] = pt(g, R + (fuera ? 5 : -5));
+  return { x, y, giro: g + (fuera ? -28 : 28) };
+});
+const hojas = [
+  ...izquierda,
+  ...izquierda.map((h) => ({ x: 2 * C - h.x, y: h.y, giro: -h.giro })),
+];
+const [ix, iy] = pt(100);
+const [fx, fy] = pt(252);
+---
+
+<svg
+  {...resto}
+  class={clase}
+  width={tam}
+  height={tam}
+  viewBox="0 0 160 160"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="0.9"
+  aria-hidden="true"
+>
+  <path d={`M${ix} ${iy} A${R} ${R} 0 0 1 ${fx} ${fy}`} pathLength="1" />
+  <path d={`M${2 * C - ix} ${iy} A${R} ${R} 0 0 0 ${2 * C - fx} ${fy}`} pathLength="1" />
+  {hojas.map((h) => <ellipse cx={h.x} cy={h.y} rx="2.8" ry="7" transform={`rotate(${h.giro} ${h.x} ${h.y})`} pathLength="1" />)}
+  <text
+    x={C}
+    y={C + 12}
+    text-anchor="middle"
+    fill="currentColor"
+    stroke="none"
+    font-family="Bodoni Moda, serif"
+    font-style="italic"
+    font-size="36"
+  >
+    {a}<tspan font-size="18" dx="2" dy="-3">&amp;</tspan><tspan dx="2" dy="3">{b}</tspan>
+  </text>
+</svg>

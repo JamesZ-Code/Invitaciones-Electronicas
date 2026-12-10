@@ -1,0 +1,50 @@
+---
+// Rama de olivo dibujada con línea fina. Se usa como adorno entre secciones.
+interface Props {
+  ancho?: number;
+  class?: string;
+}
+const { ancho = 220, class: clase = '', ...resto } = Astro.props;
+// Agrega la clase "dibujar" para que la rama se trace sola al aparecer.
+
+// Tallo: curva cuadrática de (10,32) a (210,32) con control en (110,14)
+const p0 = [10, 32], c = [110, 14], p1 = [210, 32];
+const punto = (t: number) => [
+  (1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * c[0] + t ** 2 * p1[0],
+  (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * c[1] + t ** 2 * p1[1],
+];
+const hojas = Array.from({ length: 13 }, (_, i) => {
+  const t = 0.06 + i * 0.07;
+  const [x, y] = punto(t);
+  const lado = i % 2 === 0 ? -1 : 1;
+  const giro = (t < 0.5 ? -1 : 1) * 8 + lado * 38;
+  return { x, y, giro, lado };
+});
+---
+
+<svg
+  {...resto}
+  class={clase}
+  width={ancho}
+  viewBox="0 0 220 48"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="0.9"
+  stroke-linecap="round"
+  aria-hidden="true"
+>
+  <path d={`M${p0} Q${c} ${p1}`} pathLength="1" />
+  {
+    hojas.map((h) => (
+      <ellipse
+        cx={h.x + h.lado * 0}
+        cy={h.y + h.lado * 7}
+        rx="3.2"
+        ry="8"
+        pathLength="1"
+        transform={`rotate(${h.giro} ${h.x} ${h.y})`}
+      />
+    ))
+  }
+  <circle cx="214" cy="31" r="2.2" pathLength="1" />
+</svg>
