@@ -22,7 +22,7 @@ export const GET: APIRoute = ({ props }) => {
     `DTSTAMP:${utc(new Date())}`,
     `DTSTART:${utc(inicio)}`,
     `DTEND:${utc(fin)}`,
-    `SUMMARY:Boda de ${e.novia} y ${e.novio}`,
+    `SUMMARY:XV Años de ${e.nombre}`,
     `LOCATION:${lugar}`,
     'END:VEVENT',
     'END:VCALENDAR',

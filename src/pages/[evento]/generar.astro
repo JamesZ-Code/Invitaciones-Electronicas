@@ -7,17 +7,17 @@ export function getStaticPaths() {
 }
 
 const { evento } = Astro.props as { evento: Evento };
-const pareja = `${evento.novia} & ${evento.novio}`;
+const titulo = `XV Años de ${evento.nombre}`;
 ---
 
-<Layout title={`Generar invitaciones · ${pareja}`} noindex>
+<Layout title={`Generar invitaciones · ${titulo}`} noindex>
   <main
     id="generador"
     data-slug={evento.slug}
     data-plantilla={evento.mensajeInvitacion}
   >
     <p class="pre">Generador de invitaciones</p>
-    <h1>{pareja}</h1>
+    <h1>{titulo}</h1>
 
     <form id="form" class="tarjeta" autocomplete="off">
       <label>
@@ -186,6 +186,10 @@ const pareja = `${evento.novia} & ${evento.novio}`;
     display: grid;
     gap: 1rem;
     text-align: left;
+  }
+  /* display: grid anula el atributo hidden; se restaura aquí */
+  .tarjeta[hidden] {
+    display: none;
   }
   label {
     display: grid;

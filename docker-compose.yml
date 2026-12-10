@@ -4,8 +4,8 @@ services:
       context: .
       args:
         SITE_URL: ${SITE_URL:-}
-    image: invitaciones:latest
-    container_name: invitaciones
+    image: invitaciones-xv:latest
+    container_name: invitaciones-xv
     restart: unless-stopped
     environment:
       DOMAIN: ${DOMAIN:-:80}

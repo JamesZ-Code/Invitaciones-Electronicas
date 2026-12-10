@@ -15,7 +15,7 @@ const eventos = import.meta.env.DEV ? getEventos() : [];
         <ul>
           {eventos.map((e) => (
             <li>
-              <strong>{e.novia} &amp; {e.novio}</strong>
+              <strong>XV Años de {e.nombre}</strong>
               <a href={`/${e.slug}/?para=Familia%20Pérez&pases=4`}>Ver invitación</a>
               <a href={`/${e.slug}/generar`}>Generador</a>
             </li>

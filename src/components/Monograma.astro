@@ -1,12 +1,11 @@
 ---
-// Iniciales dentro de una corona de laurel. Con la clase "dibujar" se traza sola.
+// Texto corto ("XV") dentro de una corona de laurel. Con la clase "dibujar" se traza sola.
 interface Props {
-  a: string;
-  b: string;
+  texto: string;
   tam?: number;
   class?: string;
 }
-const { a, b, tam = 150, class: clase = '', ...resto } = Astro.props;
+const { texto, tam = 150, class: clase = '', ...resto } = Astro.props;
 const C = 80, R = 60;
 const rad = (g: number) => (g * Math.PI) / 180;
 const pt = (g: number, r = R) => [C + r * Math.cos(rad(g)), C + r * Math.sin(rad(g))];
@@ -50,6 +49,6 @@ const [fx, fy] = pt(252);
     font-style="italic"
     font-size="36"
   >
-    {a}<tspan font-size="18" dx="2" dy="-3">&amp;</tspan><tspan dx="2" dy="3">{b}</tspan>
+    {texto}
   </text>
 </svg>

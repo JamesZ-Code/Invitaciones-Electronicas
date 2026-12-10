@@ -7,8 +7,7 @@ export interface Lugar {
 
 export interface Evento {
   slug: string;
-  novia: string;
-  novio: string;
+  nombre: string; // nombre de la quinceañera
   fecha: string; // ISO con zona horaria, ej. 2027-03-20T17:00:00-06:00
   frase: string;
   ceremonia: Lugar;

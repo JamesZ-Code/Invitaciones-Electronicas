@@ -10,8 +10,7 @@ export function getStaticPaths() {
 }
 
 const { evento } = Astro.props as { evento: Evento };
-const iniciales = `${evento.novia[0]}${evento.novio[0]}`;
-const pareja = `${evento.novia} & ${evento.novio}`;
+const titulo = `XV Años de ${evento.nombre}`;
 const fechaLarga = formatearFecha(evento.fecha);
 const fechaCarta = new Intl.DateTimeFormat('es-MX', {
   day: 'numeric',
@@ -20,7 +19,7 @@ const fechaCarta = new Intl.DateTimeFormat('es-MX', {
   timeZone: 'America/Mexico_City',
 }).format(new Date(evento.fecha));
 
-// ---- Calendario del mes de la boda ----
+// ---- Calendario del mes de la fiesta ----
 const [anio, mes, dia] = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'America/Mexico_City',
   year: 'numeric',
@@ -44,7 +43,7 @@ const googleCal =
   'https://calendar.google.com/calendar/render?' +
   new URLSearchParams({
     action: 'TEMPLATE',
-    text: `Boda de ${evento.novia} y ${evento.novio}`,
+    text: titulo,
     dates: `${utc(inicio)}/${utc(fin)}`,
     location: `${evento.ceremonia.nombre}, ${evento.ceremonia.direccion}`,
   }).toString();
@@ -59,7 +58,7 @@ const detalles = [
 ];
 ---
 
-<Layout title={`Boda de ${pareja}`} description={`${fechaLarga}. ¡Nos casamos!`} image={evento.foto}>
+<Layout title={titulo} description={`${fechaLarga}. ¡Acompáñame en mis XV años!`} image={evento.foto}>
   <!-- ================= SOBRE ================= -->
   <div id="sobre-overlay" class="sobre-overlay">
     <Rama class="sobre-rama dibujar" ancho={240} />
@@ -68,8 +67,8 @@ const detalles = [
       <button id="sobre" class="sobre" aria-label="Abrir invitación">
         <span class="s-fondo"></span>
         <span class="s-carta">
-          <span class="c-pre">Nos casamos</span>
-          <span class="c-nombres">{evento.novia} <i>&amp;</i> {evento.novio}</span>
+          <span class="c-pre">Mis XV años</span>
+          <span class="c-nombres">{evento.nombre}</span>
           <span class="c-fecha">{fechaCarta}</span>
         </span>
         <span class="s-lado s-izq"></span>
@@ -86,29 +85,27 @@ const detalles = [
         <span class="sello">
           <span class="mitad a"></span>
           <span class="mitad b"></span>
-          <span class="sello-ini">{iniciales}</span>
+          <span class="sello-ini">XV</span>
         </span>
       </button>
     </div>
     <p class="toca">Toca el sello para abrir</p>
   </div>
 
-  <main id="invitacion" data-fecha={evento.fecha} data-whatsapp={evento.rsvp.whatsapp} data-pareja={pareja}>
+  <main id="invitacion" data-fecha={evento.fecha} data-whatsapp={evento.rsvp.whatsapp} data-festejada={evento.nombre}>
     <!-- ================= PORTADA ================= -->
     <header class:list={['portada', { 'sin-foto': !evento.foto }]}>
       {
         evento.foto && (
           <div class="portada-foto">
-            <img src={evento.foto} alt={`${evento.novia} y ${evento.novio}`} fetchpriority="high" />
+            <img src={evento.foto} alt={evento.nombre} fetchpriority="high" />
           </div>
         )
       }
       <div class="portada-texto">
-        <p class="portada-pre">Nos casamos</p>
+        <p class="portada-pre">Mis XV años</p>
         <h1>
-          <span class="linea"><span>{evento.novia}</span></span>
-          <span class="linea amp"><span>&amp;</span></span>
-          <span class="linea"><span>{evento.novio}</span></span>
+          <span class="linea"><span>{evento.nombre}</span></span>
         </h1>
         <Rama class="portada-rama dibujar" ancho={180} />
         <p class="portada-fecha">{fechaLarga}</p>
@@ -122,7 +119,7 @@ const detalles = [
       <Esquina class="esquina sup-izq" />
       <Esquina class="esquina inf-der" />
       <div class="monograma-caja" data-anim="trazo">
-        <Monograma a={evento.novia[0]} b={evento.novio[0]} tam={130} class="monograma dibujar" />
+        <Monograma texto="XV" tam={130} class="monograma dibujar" />
       </div>
       <blockquote data-anim="palabras">{evento.frase}</blockquote>
     </section>
@@ -139,7 +136,7 @@ const detalles = [
           {
             Array.from({ length: diasDelMes }, (_, i) => i + 1).map((n) =>
               n === dia ? (
-                <span class="cal-n marcado" aria-label={`Día de la boda: ${n}`}>
+                <span class="cal-n marcado" aria-label={`Día de la fiesta: ${n}`}>
                   {n}
                   <svg class="cal-circulo" viewBox="0 0 60 60" aria-hidden="true">
                     <path
@@ -155,7 +152,7 @@ const detalles = [
           }
         </div>
       </div>
-      <div class="cuenta" data-anim="contar" aria-label="Tiempo para la boda">
+      <div class="cuenta" data-anim="contar" aria-label="Tiempo para la fiesta">
         <div><b data-u="d">0</b><span>días</span></div>
         <div><b data-u="h">0</b><span>horas</span></div>
         <div><b data-u="m">0</b><span>minutos</span></div>
@@ -163,7 +160,7 @@ const detalles = [
       </div>
       <div class="agregar">
         <a class="boton boton-linea" href={googleCal} target="_blank" rel="noopener">Agregar a Google Calendar</a>
-        <a class="boton boton-linea" href={`/${evento.slug}/evento.ics`} download={`boda-${evento.slug}.ics`}>
+        <a class="boton boton-linea" href={`/${evento.slug}/evento.ics`} download={`${evento.slug}.ics`}>
           Agregar a Apple u Outlook
         </a>
       </div>
@@ -224,7 +221,7 @@ const detalles = [
     {
       evento.video && (
         <section class="seccion video-sec">
-          <h2 data-anim="mascara">Nuestra historia</h2>
+          <h2 data-anim="mascara">Mi historia</h2>
           <span class="sep" aria-hidden="true" />
           <div class="video-marco" data-anim="marco">
             <button class="video" data-video={evento.video} aria-label="Reproducir video">
@@ -256,7 +253,7 @@ const detalles = [
       <Esquina class="esquina sup-der" />
       <Esquina class="esquina inf-izq" />
       <div class="marco-papel">
-      <h2 class="rsvp-titulo" data-anim="mascara">¿Nos acompañas?</h2>
+      <h2 class="rsvp-titulo" data-anim="mascara">¿Me acompañas?</h2>
       <span class="sep" aria-hidden="true"></span>
       <div data-anim="subir" style="--retraso: 250ms">
         <p class="pases" data-pases hidden></p>
@@ -282,9 +279,9 @@ const detalles = [
 
     <footer class="pie">
       <div data-anim="trazo">
-        <Monograma a={evento.novia[0]} b={evento.novio[0]} tam={120} class="pie-mono dibujar" />
+        <Monograma texto="XV" tam={120} class="pie-mono dibujar" />
       </div>
-      <p class="pie-nombres">{evento.novia} <i>&amp;</i> {evento.novio}</p>
+      <p class="pie-nombres">{evento.nombre}</p>
       <p class="pie-fecha">{fechaLarga}</p>
     </footer>
   </main>
@@ -312,14 +309,14 @@ const detalles = [
   const pases = pasesNum >= 1 && pasesNum <= 50 ? pasesNum : null;
 
   const main = document.getElementById('invitacion')!;
-  const pareja = main.dataset.pareja!;
+  const festejada = main.dataset.festejada!;
 
   if (para) {
     document.querySelector<HTMLElement>('[data-para]')!.textContent = para;
     const saludo = document.querySelector<HTMLElement>('[data-saludo]')!;
     saludo.textContent = /^famil/i.test(para)
-      ? `Querida ${para}, nos encantaría que nos acompañen.`
-      : `${para}, nos encantaría que nos acompañes.`;
+      ? `Querida ${para}, me encantaría que me acompañen.`
+      : `${para}, me encantaría que me acompañes.`;
     saludo.hidden = false;
   }
   if (pases) {
@@ -331,8 +328,8 @@ const detalles = [
   // ---------- Confirmación por WhatsApp ----------
   const quien = para || 'un invitado';
   const textos: Record<string, string> = {
-    si: `¡Hola! Somos ${quien} y confirmamos con mucho gusto nuestra asistencia a la boda de ${pareja}${pases ? ` (${pases} ${pases === 1 ? 'persona' : 'personas'})` : ''}. 🎉`,
-    no: `¡Hola! Somos ${quien}. Lamentablemente no podremos asistir a la boda de ${pareja}, pero les deseamos lo mejor. 💛`,
+    si: `¡Hola! Somos ${quien} y confirmamos con mucho gusto nuestra asistencia a los XV años de ${festejada}${pases ? ` (${pases} ${pases === 1 ? 'persona' : 'personas'})` : ''}. 🎉`,
+    no: `¡Hola! Somos ${quien}. Lamentablemente no podremos asistir a los XV años de ${festejada}, pero te deseamos una fiesta preciosa. 💛`,
   };
   document.querySelectorAll<HTMLAnchorElement>('[data-rsvp]').forEach((a) => {
     a.href = `https://wa.me/${main.dataset.whatsapp}?text=${encodeURIComponent(textos[a.dataset.rsvp!])}`;

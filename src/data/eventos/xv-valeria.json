@@ -1,0 +1,54 @@
+{
+  "nombre": "Valeria",
+  "foto": "",
+  "fecha": "2027-05-15T18:00:00-06:00",
+  "frase": "Hay momentos que se sueñan toda la vida. Con la bendición de Dios y el amor de mis padres, quiero compartir contigo mis XV años.",
+  "ceremonia": {
+    "nombre": "Parroquia de San Juan Bautista",
+    "direccion": "Plaza Hidalgo, Coyoacán, CDMX",
+    "hora": "6:00 p.m.",
+    "mapa": "https://maps.google.com/?q=Parroquia+San+Juan+Bautista+Coyoacan"
+  },
+  "recepcion": {
+    "nombre": "Salón Los Laureles",
+    "direccion": "Av. Ejemplo 123, Tlalpan, CDMX",
+    "hora": "8:00 p.m.",
+    "mapa": "https://maps.google.com/?q=Tlalpan+CDMX"
+  },
+  "itinerario": [
+    {
+      "hora": "6:00 p.m.",
+      "actividad": "Misa de acción de gracias"
+    },
+    {
+      "hora": "8:00 p.m.",
+      "actividad": "Recepción"
+    },
+    {
+      "hora": "9:00 p.m.",
+      "actividad": "Vals y brindis"
+    },
+    {
+      "hora": "9:30 p.m.",
+      "actividad": "Cena"
+    },
+    {
+      "hora": "10:30 p.m.",
+      "actividad": "Baile sorpresa y fiesta"
+    },
+    {
+      "hora": "2:00 a.m.",
+      "actividad": "Despedida"
+    }
+  ],
+  "video": "",
+  "musica": "/musica/Musica.mp3",
+  "vestimenta": "Formal. El color rosa está reservado para la quinceañera.",
+  "regalos": "Tu presencia es mi mejor regalo. Si deseas tener un detalle conmigo, habrá lluvia de sobres.",
+  "rsvp": {
+    "whatsapp": "5215512345678",
+    "fechaLimite": "2027-04-15",
+    "formulario": ""
+  },
+  "mensajeInvitacion": "¡Hola, {nombre}! 👑 Con mucho cariño te comparto la invitación a mis XV años. Ábrela aquí: {link}"
+}
